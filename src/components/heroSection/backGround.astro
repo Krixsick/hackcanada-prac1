@@ -1,0 +1,53 @@
+---
+// Images import 
+import sky from "../../assets/sky1.png"
+import both_rocks from "../../assets/both_rocks.png"
+import left_rock from "../../assets/left_rock.png"
+import sun from "../../assets/sun.png"
+import water1 from "../../assets/water1.png"
+import water2 from "../../assets/water2.png"
+---
+
+<section class=" w-screen h-screen relative">
+    <!-- Hero Container -->
+    <div class="absolute w-full h-full">
+        <!-- Sky -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover">
+            <div class="">
+                <img class="" src={sky.src} />
+            </div>
+        </div>
+        <!-- Sky -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover">
+            <div class="">
+                <img class="" src={sun.src} />
+            </div>
+        </div>
+        <!-- Both Rocks -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover" >
+            <div class="">
+                <img class="" src={both_rocks.src} />
+            </div>
+        </div>
+        <!-- Left Rock -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover" >
+            <div class="">
+                <img class="" src={left_rock.src} />
+            </div>
+        </div>
+         <!-- Water -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover">
+            <div class="">
+                <img class="" src={water1.src} alt="" />
+            </div>
+        </div>
+        <!-- Water 2  -->
+        <div class="absolute inset-0 -z-10 h-full w-full object-cover">
+            <div class="">
+                <img class="" src={water2.src} alt="" />
+            </div>
+        </div>
+
+
+    </div>
+</section>

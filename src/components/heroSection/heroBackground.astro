@@ -1,0 +1,73 @@
+---
+// Frontmatter runs at BUILD time. Importing an image returns an object with a
+// hashed .src URL (plus width/height). These layers share one 2592x1632 canvas,
+// so stacking them with object-cover keeps the scene perfectly aligned.
+// (These point at the checkerboard-cleaned copies in assets/coastal/.)
+import sky from "../../assets/coastal/sky.png";
+import water from "../../assets/coastal/water.png";
+import rocks from "../../assets/coastal/rocks.png";
+import beaver from "../../assets/beaver3.svg";
+---
+
+<section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-htn-navy">
+  <!-- ===== Scene layers, back -> front. aria-hidden: purely decorative. ===== -->
+  <img src={sky.src} alt="" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+  <img src={water.src} alt="" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+  <img src={rocks.src} alt="" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+  
+  <!-- readability scrim: pure Tailwind gradient, darker on the left under the copy -->
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-htn-navy/80 via-htn-navy/40 to-transparent"
+    aria-hidden="true"
+  >
+  </div>
+
+  <!-- floating beaver, bobbing in the top-right -->
+  <img
+    src={beaver.src}
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute right-[7%] top-[6%] w-20 drop-shadow-xl animate-bob motion-reduce:animate-none sm:w-32"
+  />
+
+  <!-- ===== Copy (already pure Tailwind) ===== -->
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
+    <div class="max-w-2xl py-24">
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-htn-yellow sm:text-sm">
+        Nova Scotia · Coastal Canada
+      </p>
+
+      <h1
+        class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+      >
+        Canada's
+        <span class="bg-gradient-to-r from-htn-yellow to-htn-foam bg-clip-text text-transparent"
+          >coziest coastal</span
+        >
+        hackathon, where anyone can
+        <span class="bg-gradient-to-r from-htn-yellow to-htn-foam bg-clip-text text-transparent"
+          >make waves</span
+        >.
+      </h1>
+
+      <p class="mt-5 text-base text-htn-foam/85 sm:text-lg">
+        By the sea in Nova Scotia • 36 hours of building
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#apply"
+          class="rounded-full bg-htn-yellow px-7 py-3 font-semibold text-htn-navy shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-105"
+        >
+          Apply now
+        </a>
+        <a
+          href="#explore"
+          class="rounded-full border border-white/70 px-7 py-3 font-semibold text-white/95 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+        >
+          Explore
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
